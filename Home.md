@@ -13,7 +13,7 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 > *Lógica, navegación y seguridad del sistema.*
 
 ### [[Informe de Pruebas Unitarias]]
-> *Lógica, navegación y seguridad del sistema.*
+> *Validación de lógica interna*
 
 ### [[Pruebas de Sistema]]
 > *Validación de funcionamiento completa*
