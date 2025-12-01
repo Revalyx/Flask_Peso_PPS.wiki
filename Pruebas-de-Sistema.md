@@ -42,21 +42,6 @@ Este informe solo incluye **funcionalidades realmente implementadas**.
 | Visualización del historial | ✔️ Implementado |
 | Validación básica de datos | ✔️ Implementada |
 
-### 3.2 Funcionalidades NO Implementadas (por tanto NO probadas)
-
-| Funcionalidad | Estado |
-|---------------|--------|
-| Recuperación de contraseña | ❌ No existe |
-| Modificación de registros | ❌ No existe |
-| Eliminación de registros | ❌ No existe |
-| Cambio de email/contraseña | ❌ No existe |
-| Edición de perfil | ❌ No existe |
-| Validación estricta de fechas | ❌ No implementada |
-| Validación avanzada de email | ❌ No implementada |
-| Seguridad XSS | ❌ No garantizada |
-| Token CSRF | ❌ No implementado |
-| API REST | ❌ No existe |
-| UI responsive móvil | ❌ No implementada |
 
 ---
 
