@@ -4,7 +4,7 @@
 
 ## 1. Resumen Ejecutivo
 
-Las pruebas automatizadas han validado el **97.73%** del proyecto global.
+Las pruebas automatizadas han validado el ** 95.679%** del proyecto global.
 
 ## 2. Desglose Detallado por Módulo
 
