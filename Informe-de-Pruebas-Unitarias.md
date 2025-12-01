@@ -30,10 +30,3 @@ Estas pruebas simulan un navegador (`client`) y verifican la respuesta del servi
 | `test_register_peso_requires_login` | Seguridad en Peso | Confirma que POST a `/registro` sin sesión es rechazado (Redirección). |
 | `test_register_peso_when_logged` | Flujo de Peso | Valida que un usuario logueado puede guardar su peso y este persiste en la BD. |
 | `test_historial_in_home` | Visualización | Inserta un dato manualmente y verifica que aparece visible en el HTML del Dashboard. |
-
-## 4. Ejecución
-Para ejecutar esta batería de pruebas, se recomienda el uso de `pytest` desde la raíz del proyecto:
-
-```bash
-pip install pytest
-pytest -v
