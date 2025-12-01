@@ -1,5 +1,3 @@
-# 📋 Especificación de Requisitos de Software (SRS)
-
 | Proyecto | **Flask Peso PPS** |
 | :--- | :--- |
 | **Versión** | 1.0 (MVP) |
