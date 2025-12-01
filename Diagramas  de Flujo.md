@@ -13,14 +13,14 @@ Start((Inicio<br>de la Aplicación)):::inicio --> CheckSession{¿Sesión activa?
 subgraph Autenticacion [Módulo de Autenticación / Seguridad]
 direction TB
 
-    CheckSession -- No --> Login[Pantalla de Login<br>(email + contraseña)]:::proceso
+    CheckSession -- No --> Login[Pantalla de Login<br>(email + contrasena)]:::proceso
 
     Login --> AskNewUser{¿Aún no tiene cuenta?<br>¿Nuevo usuario?}:::decision
 
     AskNewUser -- Sí --> Registro[Formulario de Registro<br>(email, password, altura)]:::proceso
 
     Registro --> CheckUser{¿Usuario único<br>en la BD?}:::decision
-    CheckUser -- Sí --> CreateUser[Crear cuenta en BD<br>(hash de contraseña)]:::proceso --> Login
+    CheckUser -- Sí --> CreateUser[Crear cuenta en BD<br>(hash de contrasena)]:::proceso --> Login
     CheckUser -- No --> ErrorReg[Error:<br>El usuario ya existe]:::error --> Registro
 
     AskNewUser -- No --> ValidateLogin[Procesar intento de login]:::proceso
