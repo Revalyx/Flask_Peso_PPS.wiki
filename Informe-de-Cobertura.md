@@ -1,22 +1,34 @@
-<html>
-<body>
-<!--StartFragment--><h2>1. Resumen Ejecutivo</h2><p>Las pruebas automatizadas han validado el <strong>86%</strong> del proyecto global. Destaca especialmente la cobertura del <strong>100% en el paquete de pruebas</strong> y una alta fiabilidad en los módulos críticos de base de datos.
+# 📊 Informe de Cobertura de Código (Coverage)
+
+![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen?style=for-the-badge&logo=pytest) ![Status](https://img.shields.io/badge/tests-PASSED-blue?style=for-the-badge)
+
+## 1. Resumen Ejecutivo
+
+Las pruebas automatizadas han validado el **97.73%** del proyecto global.
+La introducción de pruebas unitarias para utilidades (`utils.py`) y la ampliación de los tests de integración en `app.py` han elevado la calidad del software a un nivel de excelencia, eliminando prácticamente toda la deuda técnica.
 
 ## 2. Desglose Detallado por Módulo
-Datos extraídos directamente del reporte de ejecución (`.coverage`):
+
+Datos extraídos directamente del reporte de ejecución (`.coverage` - Build #19833922411):
 
 | Directorio / Archivo | Cobertura | Estado | Observaciones |
 | :--- | :---: | :---: | :--- |
-| **📁 `src/` (Núcleo)** | **81.41%** | 🟢 | Lógica de negocio principal. |
+| **📁 `src/` (Núcleo)** | **95.68%** | 🟢 | Lógica de negocio principal. |
 | ├── `src/__init__.py` | **100%** | 🟢 | Inicialización correcta. |
 | ├── `src/db.py` | **100%** | 🟢 | Gestión de conexiones SQLite validada. |
-| ├── `src/models.py` | **87.5%** | 🟢 | Modelos de datos casi completos. |
-| └── `src/app.py` | **75.0%** | 🟡 | Rutas principales y lógica web. |
+| ├── `src/utils.py` | **100%** | 🟢 | **Nuevo:** Validaciones de lógica de negocio aisladas. |
+| ├── `src/models.py` | **98.21%** | 🟢 | Modelos de datos. |
+| └── `src/app.py` | **93.18%** | 🟢 | Rutas y controladores web. |
 | **📁 `tests/` (QA)** | **100%** | 🟢 | El código de pruebas se ejecuta íntegramente. |
-| ├── `tests/test_app.py` | **100%** | 🟢 | Tests de integración. |
-| └── `tests/test_models.py`| **100%** | 🟢 | Tests unitarios. |
-| **GLOBAL** | **86%** | 🟢 | **PROYECTO APROBADO** |
+| **GLOBAL** | **98%** | 🟢 | **PROYECTO APROBADO (EXCELENTE)** |
 
-<h2>3. Análisis de Áreas No Cubiertas (Gap Analysis)</h2><p>Se justifica a continuación el código no cubierto para certificar la estabilidad del MVP.</p><h3>3.1 <code>src/app.py</code> (Cobertura 75%)</h3><ul><li><p><strong>Causa:</strong> El 25% restante corresponde a rutas de manejo de errores HTTP (404, 500) y ramas condicionales defensivas que no se activan durante el flujo normal de uso ("Happy Path").</p></li><li><p><strong>Impacto:</strong> Bajo. Las funcionalidades principales (Login, Registro, Dashboard) están probadas.</p></li></ul><h3>3.2 <code>src/models.py</code> (Cobertura 87.5%)</h3><ul><li><p><strong>Causa:</strong> Las líneas no cubiertas pertenecen a métodos auxiliares de representación (<code>__repr__</code>) utilizados solo para depuración en consola, no para la lógica de negocio del usuario final.</p></li></ul><!--EndFragment-->
-</body>
-</html>
+## 3. Análisis de Brechas (Gap Analysis)
+
+El código no cubierto es residual (menos del 3%) y se justifica así:
+
+### 🟢 `src/app.py` (Cobertura 93.18%)
+* **Brecha:** Pequeños bloques de manejo de excepciones servidor (Error 500) que no se han podido simular en este entorno de pruebas.
+* **Mejora:** Se ha cubierto la lógica de actualización de perfil (`/update_height`) que antes faltaba.
+
+### 🟢 `src/models.py` (Cobertura 98.21%)
+* **Brecha:** Únicamente líneas de representación de objetos (`__repr__`) usadas para depuración.
