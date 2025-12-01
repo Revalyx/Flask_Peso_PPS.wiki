@@ -7,9 +7,9 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 ## 📑 Índice de Documentación
 
 ### 📘 [[Manual de Usuario]]
-> *Guía completa paso a paso: Introducción, características, instalación y uso de la aplicación.*
+> *Introducción, características, instalación y uso de la aplicación.*
 
 ### 📐 [[Diagramas de Flujo]]
-> *Anexos técnicos: Esquemas visuales de la lógica, navegación y seguridad del sistema.*
+> *Lógica, navegación y seguridad del sistema.*
 
 ---
