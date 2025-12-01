@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h1 data-pm-slice="1 3 <h2>1. Resumen Ejecutivo</h2><p>Las pruebas automatizadas han validado el <strong>86%</strong> del proyecto global. Destaca especialmente la cobertura del <strong>100% en el paquete de pruebas</strong> y una alta fiabilidad en los módulos críticos de base de datos.
+<!--StartFragment--><h2>1. Resumen Ejecutivo</h2><p>Las pruebas automatizadas han validado el <strong>86%</strong> del proyecto global. Destaca especialmente la cobertura del <strong>100% en el paquete de pruebas</strong> y una alta fiabilidad en los módulos críticos de base de datos.
 
 ## 2. Desglose Detallado por Módulo
 Datos extraídos directamente del reporte de ejecución (`.coverage`):
