@@ -1,6 +1,6 @@
 # Informe de Cobertura de Código (Coverage)
 
-![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen?style=for-the-badge&logo=pytest) ![Status](https://img.shields.io/badge/tests-PASSED-blue?style=for-the-badge)
+![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen?style=for-the-badge&logo=pytest) ![Status](https://img.shields.io/badge/tests-PASSED-blue?style=for-the-badge)
 
 ## 1. Resumen Ejecutivo
 
