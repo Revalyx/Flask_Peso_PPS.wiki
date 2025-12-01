@@ -15,4 +15,6 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 ### [[Informe de Pruebas Unitarias]]
 > *Lógica, navegación y seguridad del sistema.*
 
+### [[Pruebas de Sistema]]
+> *Validación de funcionamiento completa*
 ---
