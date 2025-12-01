@@ -1,49 +1,67 @@
- ```mermaid  
-flowchart TD
-    %% Nodos de Inicio
-    Start((Inicio App)) --> CheckSession{¿Sesión\nActiva?}
+flowchart LR
+    %% ================================
+    %% CONFIGURACIÓN DEL FLUJO
+    %% ================================
+    %% Layout fluido de izquierda a derecha
+    flowchart LR
 
-    %% Subgrafo de Autenticación
-    subgraph Seguridad [Autenticación]
-        CheckSession -- No --> Login[Pantalla Login]
-        Login -- "¿Nuevo Usuario?" --> Registro[Formulario Registro]
-        Registro --> CheckUser{¿Usuario\nÚnico?}
-        CheckUser -- Sí --> CreateUser[Crear Cuenta] --> Login
-        CheckUser -- No --> ErrorReg[Error: Usuario Existe] --> Registro
-        Login -- "Ingresar Datos" --> Validate{¿Datos\nCorrectos?}
-        Validate -- No --> ErrorLog[Error Acceso] --> Login
+    %% ================================
+    %% NODO DE INICIO
+    %% ================================
+    Start((Inicio<br>de la App)):::inicio --> CheckSession{¿Sesión<br>activa?}:::decision
+
+    %% ================================
+    %% BLOQUE DE AUTENTICACIÓN
+    %% ================================
+    subgraph Auth [Autenticación y Acceso]
+        direction TB
+        
+        CheckSession -- No --> Login[Pantalla Login]:::proceso
+        
+        Login -- "¿Nuevo usuario?" --> Registro[Formulario de<br>Registro]:::proceso
+        
+        Registro --> CheckUser{¿Usuario<br>único?}:::decision
+        CheckUser -- Sí --> CreateUser[Crear Cuenta]:::proceso --> Login
+        CheckUser -- No --> ErrorReg[Error:<br>Usuario ya existe]:::error --> Registro
+        
+        Login -- "Ingresar datos" --> Validate{¿Credenciales<br>correctas?}:::decision
+        Validate -- No --> ErrorLog[Error:<br>Acceso denegado]:::error --> Login
     end
 
-    %% Subgrafo de la Aplicación Principal
-    subgraph Gestion [Gestión de Peso]
-        CheckSession -- Sí --> Dashboard[Dashboard / Panel Principal]
-        Validate -- Sí --> Dashboard
+    %% Conexión al dashboard si login OK
+    Validate -- Sí --> Dashboard
 
-        %% Flujo Visualización
-        Dashboard --> Ver[Ver Historial]
+    %% ================================
+    %% BLOQUE PRINCIPAL DE LA APP
+    %% ================================
+    subgraph Main [Gestión de Peso y Panel Principal]
+        direction TB
 
-        %% Flujo Crear
-        Dashboard -- "Añadir Peso" --> FormNew[Formulario Nuevo]
-        FormNew --> SaveNew[Guardar en DB] --> Dashboard
+        CheckSession -- Sí --> Dashboard[Dashboard /<br>Panel Principal]:::inicio
 
-        %% Flujo Editar/Borrar
-        Dashboard -- "Seleccionar Registro" --> Actions{Acción}
-        Actions -- "Editar" --> FormEdit[Editar Datos]
-        FormEdit --> UpdateDB[Actualizar DB] --> Dashboard
-       
-        Actions -- "Eliminar" --> Confirm{¿Confirmar?}
-        Confirm -- Sí --> DeleteDB[Borrar de DB] --> Dashboard
+        %% Ver historial
+        Dashboard --> VerHist[Ver Historial]:::proceso
+
+        %% Añadir nuevo registro
+        Dashboard --> AddWeight["Añadir Registro<br>de Peso"]:::proceso
+        AddWeight --> FormNew[Formulario Nuevo]:::proceso
+        FormNew --> SaveNew[Guardar en BD]:::proceso --> Dashboard
+
+        %% Seleccionar acción en un registro
+        Dashboard --> ActionMenu{Seleccionar<br>Acción}:::decision
+        
+        ActionMenu -- Editar --> FormEdit[Editar Datos]:::proceso
+        FormEdit --> UpdateDB[Actualizar BD]:::proceso --> Dashboard
+
+        ActionMenu -- Eliminar --> Confirm{¿Confirmar<br>eliminación?}:::decision
+        Confirm -- Sí --> DeleteDB[Borrar de BD]:::proceso --> Dashboard
         Confirm -- No --> Dashboard
     end
 
-    %% Estilos para que quede fino
+    %% ================================
+    %% ESTILOS
+    %% ================================
     classDef inicio fill:#2196F3,stroke:#0D47A1,stroke-width:2px,color:white;
-    classDef proceso fill:#E3F2FD,stroke:#1565C0,stroke-width:2px;
-    classDef decision fill:#FFF9C4,stroke:#FBC02D,stroke-width:2px;
-    classDef error fill:#FFCDD2,stroke:#C62828,stroke-width:2px;
-
-    class Start,Dashboard inicio;
-    class Login,Registro,CreateUser,FormNew,SaveNew,Ver,FormEdit,UpdateDB,DeleteDB proceso;
-    class CheckSession,CheckUser,Validate,Actions,Confirm decision;
-    class ErrorReg,ErrorLog error;
-```
+    classDef proceso fill:#E3F2FD,stroke:#1565C0,stroke-width:2px,color:#0D47A1;
+    classDef decision fill:#FFF59D,stroke:#F9A825,stroke-width:2px,color:#4E342E;
+    classDef error fill:#FFCDD2,stroke:#C62828,stroke-width:2px,color:#B71C1C;
