@@ -15,14 +15,14 @@
 
 ## 2. Objetivo de las Pruebas de Sistema
 
-Estas pruebas validan que la aplicación funcione como un sistema integrado y que:
+Estas pruebas verifican que la aplicación funcione como un sistema integrado, validando:
 
-- La autenticación opere correctamente.
-- Los registros de peso se almacenen de forma persistente.
-- El historial se muestre sin errores.
-- Las rutas protegidas no permitan acceso si no hay sesión.
+- El correcto funcionamiento de la autenticación.
+- El almacenamiento persistente de los registros de peso.
+- La visualización correcta del historial.
+- La protección adecuada de rutas privadas.
 
-Este informe documenta únicamente funcionalidades realmente implementadas.
+Este informe documenta únicamente las funcionalidades realmente implementadas.
 
 ---
 
@@ -34,124 +34,115 @@ Este informe documenta únicamente funcionalidades realmente implementadas.
 |---------------|-----------|--------|
 | Registro de usuario | test_register_user / test_insert_user | ✔ |
 | Login correcto | test_home_with_login | ✔ |
-| Protección de "/" | test_home_requires_login | ✔ |
+| Protección de la ruta raíz | test_home_requires_login | ✔ |
 | Registro de peso autenticado | test_register_peso_when_logged / test_insert_registro | ✔ |
-| Prevención sin sesión | test_register_peso_requires_login | ✔ |
+| Prevención de registro sin sesión | test_register_peso_requires_login | ✔ |
 | Historial en dashboard | test_historial_in_home | ✔ |
 | Persistencia en SQLite | Todos los tests | ✔ |
 
-### 3.2 No implementadas
+### 3.2 Funcionalidades No Implementadas
 
 | Funcionalidad | Estado |
 |---------------|--------|
 | Recuperación de contraseña | ❌ |
-| Editar/eliminar registros | ❌ |
-| Editar perfil | ❌ |
+| Edición y eliminación de registros | ❌ |
+| Edición de perfil | ❌ |
 | Validaciones avanzadas | ❌ |
 | Validación estricta de fecha | ❌ |
-| Anti-duplicados | ❌ |
+| Control de duplicados | ❌ |
 | CSRF Token | ❌ |
 | Protección XSS | ❌ |
 | Cookies seguras | ❌ |
 | Responsive móvil | ❌ |
-| Tests E2E (Selenium/Playwright) | ❌ |
+| Tests E2E (Selenium / Playwright) | ❌ |
 
 ---
 
 ## 4. Metodología
 
-### 4.1 Reseteo automático de la BD
+### 4.1 Reseteo Automático de la Base de Datos
 
-```python
-if DB_PATH.exists():
-os.remove(DB_PATH)
-init_db()
-```
+Cada test elimina la base de datos existente y crea una nueva desde cero mediante `init_db`, garantizando:
 
-
-Garantiza:
-
-- Base limpia.
-- Sin residuos entre tests.
-- Resultados consistentes.
-
----
+- Estado completamente limpio.
+- Ausencia de datos residuales entre ejecuciones.
+- Consistencia en los resultados.
 
 ### 4.2 Método de Prueba
 
-- app.test_client para peticiones HTTP.
-- Inserciones directas en SQLite.
-- Consultas SQL para validar datos y persistencia.
+Las pruebas utilizan:
 
----
+- Flask test_client para simular peticiones HTTP reales.
+- Inserciones directas en SQLite para validar modelos.
+- Consultas SQL para verificar persistencia y exactitud.
 
 ### 4.3 Criterios de Aceptación
 
-Un test es PASS si:
+Un test se considera **PASS** cuando:
 
-- Devuelve el HTTP esperado.
-- Inserta correctamente.
-- Recupera correctamente.
-- La plantilla muestra lo esperado.
-- Las rutas privadas bloquean acceso sin sesión.
+- Devuelve el código HTTP esperado.
+- Inserta datos correctamente.
+- Recupera datos correctamente.
+- Muestra la información esperada en la plantilla.
+- Bloquea rutas privadas cuando no hay sesión.
 
 ---
 
 # 5. Casos de Prueba
 
-## TC-001 – Protección de “/” sin sesión
+## TC-001 – Protección de la ruta “/” sin sesión
 **Test:** test_home_requires_login  
 **Resultado:** ✔ PASS  
-**Detalle:** Código 302 → redirección a /login
+**Detalle:** Código 302 con redirección a /login
 
 ---
 
-## TC-002 – Acceso a dashboard con sesión
+## TC-002 – Acceso al dashboard con sesión activa
 **Test:** test_home_with_login  
 **Resultado:** ✔ PASS  
-**Detalle:** 200 OK, aparece “Peso”
+**Detalle:** Respuesta 200 OK y visualización de “Peso”
 
 ---
 
 ## TC-003 – Registro de usuario
 **Test:** test_register_user  
 **Resultado:** ✔ PASS  
-**Detalle:** Email y altura insertados
+**Detalle:** Email y altura correctamente almacenados
 
 ---
 
-## TC-004 – Registrar peso sin sesión
+## TC-004 – Intento de registrar peso sin sesión
 **Test:** test_register_peso_requires_login  
 **Resultado:** ✔ PASS  
 **Detalle:** Redirección obligatoria a /login
 
 ---
 
-## TC-005 – Registrar peso con sesión
+## TC-005 – Registro de peso con sesión activa
 **Test:** test_register_peso_when_logged  
 **Resultado:** ✔ PASS  
-**Detalle:** Peso 85 kg, fecha 2025-11-22
+**Detalle:** Registro de peso 85 kg con fecha 2025-11-22
 
 ---
 
-## TC-006 – Historial en dashboard
+## TC-006 – Historial mostrado en dashboard
 **Test:** test_historial_in_home  
 **Resultado:** ✔ PASS  
-**Detalle:** Muestra 90 kg del día 2025-11-23
+**Detalle:** Visualización de 90 kg con fecha 2025-11-23
 
 ---
 
-## TC-007 – Usuario.registrar()
+## TC-007 – Comportamiento del método Usuario.registrar()
 **Test:** test_insert_user  
 **Resultado:** ✔ PASS  
 **Detalle:** user_id = 1, email y altura correctos
 
 ---
 
-## TC-008 – RegistroPeso.crear()
+## TC-008 – Comportamiento del método RegistroPeso.crear()
 **Test:** test_insert_registro  
 **Resultado:** ✔ PASS  
-**Detalle:** Peso, fecha y user_id correctos
+**Detalle:** Peso, fecha y user_id almacenados correctamente
 
 ---
 
@@ -165,22 +156,25 @@ Un test es PASS si:
 
 # 7. Defectos Identificados
 
-## Menores
-- Sin validación de fechas futuras.
-- Sin validación de rango de peso.
-- Falta feedback visual.
-- Errores poco descriptivos.
-- Sin sanitización XSS.
-- Sin CSRF.
-- Cookies no seguras.
+## Defectos Menores
 
-## Medios
-- Sin editar/eliminar registros.
-- Sin editar perfil.
-- Sin detección de duplicados por fecha.
+- No se validan fechas futuras.  
+- No hay validación de rango de peso.  
+- Falta feedback visual tras registrar peso.  
+- Mensajes de error poco descriptivos.  
+- Ausencia de sanitización XSS.  
+- No existe token CSRF.  
+- Cookies sin atributos de seguridad.  
 
-## Críticos
-- Ninguno.
+## Defectos Medios
+
+- Falta edición/eliminación de registros.  
+- No existe edición de perfil.  
+- No se validan duplicados por fecha.  
+
+## Defectos Críticos
+
+- Ninguno detectado.
 
 ---
 
@@ -188,18 +182,21 @@ Un test es PASS si:
 
 La aplicación:
 
-- Supera el 100% de las pruebas ejecutadas.
-- Maneja usuarios y pesos correctamente.
-- Protege rutas privadas.
-- Muestra historial sin errores.
-- Persiste datos de forma estable.
+- Supera el 100% de las pruebas implementadas.  
+- Maneja usuarios y pesos correctamente.  
+- Protege rutas privadas de forma adecuada.  
+- Muestra el historial sin fallos.  
+- Persiste datos correctamente en SQLite.  
+
+El sistema es estable dentro de su alcance actual.
 
 ---
 
-# 9. Estado
+# 9. Estado Final
 
 | Evaluación | Estado |
 |-----------|--------|
 | **MVP funcional** | ✔ Aprobado |
 | **Listo para producción real** | ❌ No |
+
 
