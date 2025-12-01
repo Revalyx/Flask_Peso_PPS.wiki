@@ -62,7 +62,7 @@ Este informe documenta únicamente funcionalidades realmente implementadas.
 
 ### 4.1 Reseteo automático de la BD
 
-```
+```python
 if DB_PATH.exists():
 os.remove(DB_PATH)
 init_db()
@@ -203,9 +203,3 @@ La aplicación:
 | **MVP funcional** | ✔ Aprobado |
 | **Listo para producción real** | ❌ No |
 
----
-
-# ESTADO FINAL
-
-# ✔ APTO COMO MVP  
-# ⚠ NO APTO PARA PRODUCCIÓN REAL
