@@ -5,7 +5,6 @@
 ## 1. Resumen Ejecutivo
 
 Las pruebas automatizadas han validado el **97.73%** del proyecto global.
-La introducción de pruebas unitarias para utilidades (`utils.py`) y la ampliación de los tests de integración en `app.py` han elevado la calidad del software a un nivel de excelencia, eliminando prácticamente toda la deuda técnica.
 
 ## 2. Desglose Detallado por Módulo
 
