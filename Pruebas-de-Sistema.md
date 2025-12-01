@@ -71,6 +71,7 @@ if DB_PATH.exists():
     os.remove(DB_PATH)
 init_db()
 ---
+```
 ## 4.1 Garantías del Reseteo de Base de Datos
 
 Esto garantiza:
