@@ -12,4 +12,7 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 ### 📐 [[Diagramas de Flujo]]
 > *Lógica, navegación y seguridad del sistema.*
 
+### 📐 [[Informe de Pruebas Unitarias]]
+> *Lógica, navegación y seguridad del sistema.*
+
 ---
