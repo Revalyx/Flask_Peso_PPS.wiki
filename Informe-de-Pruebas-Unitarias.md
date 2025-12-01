@@ -1,5 +1,3 @@
-# Informe de Pruebas: Unitarias y de Integración
-
 ## 1. Introducción
 Este documento detalla la cobertura de pruebas implementada en el proyecto **Flask Peso PPS**. Se han desarrollado tanto pruebas unitarias (para validar la lógica de base de datos) como pruebas de integración (para validar las rutas y el flujo HTTP).
 
