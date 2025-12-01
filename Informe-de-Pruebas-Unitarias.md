@@ -1,32 +1,41 @@
-# Informe de Pruebas Unitarias
+# 🧪 Informe de Pruebas: Unitarias y de Integración
 
 ## 1. Introducción
-Este documento detalla la estrategia de **pruebas unitarias** implementada en el proyecto **Flask Peso PPS**. El objetivo principal es validar la lógica interna de la aplicación de forma aislada, asegurando que cada función y componente (modelos y rutas) se comporte según lo esperado antes de ser integrado en el sistema completo.
+Este documento detalla la cobertura de pruebas implementada en el proyecto **Flask Peso PPS**. Se han desarrollado tanto pruebas unitarias (para validar la lógica de base de datos) como pruebas de integración (para validar las rutas y el flujo HTTP).
 
-## 2. Organización y Herramientas
-Las pruebas se han desarrollado utilizando el framework estándar de Python. Todo el código de prueba se encuentra centralizado y estructurado de la siguiente manera:
+## 2. Estrategia de Testing
+El conjunto de pruebas utiliza una base de datos temporal que se reinicia antes de cada test (`setup_function`), garantizando un entorno limpio y aislado para cada ejecución.
 
-* **Ubicación:** Carpeta `tests/` en la raíz del proyecto.
-* **Framework:** `unittest` (librería nativa de Python).
-* **Aislamiento:** Se utilizan bases de datos en memoria o entornos de prueba configurados en `conftest.py` o `setUp()` para no afectar los datos reales de producción.
+* **Ubicación:** `tests/`
+* **Framework sugerido:** `pytest` (debido al uso de aserciones nativas).
+* **Aislamiento:** Reinicio de BD (`os.remove(DB_PATH)`) y reinicialización (`init_db`) por test.
 
 ## 3. Cobertura de Escenarios
-Las pruebas han sido diseñadas para cubrir tres dimensiones críticas del software:
+Se han implementado **8 casos de prueba** que cubren las áreas críticas del sistema:
 
-### 3.1 Casos Normales (Happy Path)
-Se verifica el comportamiento correcto bajo condiciones ideales de uso.
-* **Registro de Usuario:** Creación exitosa de un usuario con credenciales válidas.
-* **Ingreso de Peso:** Guardado correcto de un registro de peso (ej: 75.5 kg) con la fecha actual.
-* **Lectura de Historial:** Recuperación correcta de la lista de pesos asociados a un usuario específico.
+### 3.1 Pruebas de Modelos (Lógica de Datos)
+Estas pruebas validan que las funciones internas de Python se comuniquen correctamente con SQLite.
 
-### 3.2 Casos de Error (Input Inválido)
-Se valida que el sistema rechace datos incorrectos y gestione las excepciones sin romperse.
-* **Tipos de Datos Incorrectos:** Intentar guardar texto (ej: "setenta") en el campo de peso.
-* **Usuarios Duplicados:** Intentar registrar un usuario con un nombre que ya existe en la base de datos.
-* **Credenciales Erróneas:** Intentar hacer login con una contraseña incorrecta.
+| Función de Test | Objetivo | Verificación |
+| :--- | :--- | :--- |
+| `test_insert_user` | Registrar usuario en BD | Verifica que `Usuario.registrar` inserta el email y la altura correcta. |
+| `test_insert_registro` | Insertar peso en BD | Verifica que `RegistroPeso.crear` guarda el peso y la fecha asociados al usuario. |
 
-### 3.3 Casos Límite (Edge Cases)
-Se pone a prueba la aplicación en los límites de su lógica.
-* **Campos Vacíos:** Envío de formularios sin datos.
-* **Valores Extremos:** Registro de pesos muy bajos o muy altos para verificar las restricciones del modelo.
-* **Formatos de Fecha:** Validación de formatos de fecha no estándar o fechas futuras (si aplica la restricción).
+### 3.2 Pruebas de Rutas e Integración (Vistas)
+Estas pruebas simulan un navegador (`client`) y verifican la respuesta del servidor y la seguridad.
+
+| Función de Test | Objetivo | Verificación |
+| :--- | :--- | :--- |
+| `test_home_requires_login` | Seguridad en Home | Confirma que acceder a `/` sin sesión redirige (302) a `/login`. |
+| `test_home_with_login` | Acceso Autorizado | Confirma que con sesión iniciada, `/` devuelve 200 OK y muestra el dashboard. |
+| `test_register_user` | Flujo de Registro | Valida que el formulario `/register` crea el usuario en la base de datos. |
+| `test_register_peso_requires_login` | Seguridad en Peso | Confirma que POST a `/registro` sin sesión es rechazado (Redirección). |
+| `test_register_peso_when_logged` | Flujo de Peso | Valida que un usuario logueado puede guardar su peso y este persiste en la BD. |
+| `test_historial_in_home` | Visualización | Inserta un dato manualmente y verifica que aparece visible en el HTML del Dashboard. |
+
+## 4. Ejecución
+Para ejecutar esta batería de pruebas, se recomienda el uso de `pytest` desde la raíz del proyecto:
+
+```bash
+pip install pytest
+pytest -v
