@@ -71,7 +71,7 @@ Un test se considera **PASS** cuando:
 
 ---
 
-# 5. Casos de Prueba
+## 5. Casos de Prueba
 
 A continuación se presenta un resumen estructurado de todos los casos de prueba ejecutados.
 
