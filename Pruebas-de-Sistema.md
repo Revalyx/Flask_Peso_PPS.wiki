@@ -90,59 +90,40 @@ Un test se considera **PASS** cuando:
 
 # 5. Casos de Prueba
 
-## TC-001 – Protección de la ruta “/” sin sesión
-**Test:** test_home_requires_login  
-**Resultado:** ✔ PASS  
-**Detalle:** Código 302 con redirección a /login
+A continuación se presenta un resumen estructurado de todos los casos de prueba ejecutados.
+
+## 5.1 Resumen General de Casos
+
+| Código | Caso de Prueba | Test asociado | Resultado | Validación principal |
+|--------|----------------|---------------|-----------|----------------------|
+| **TC-001** | Protección de la ruta “/” sin sesión | test_home_requires_login | ✔ PASS | Redirección 302 a /login |
+| **TC-002** | Acceso al dashboard con sesión activa | test_home_with_login | ✔ PASS | Respuesta 200 OK y texto “Peso” |
+| **TC-003** | Registro de usuario | test_register_user | ✔ PASS | Email y altura guardados correctamente |
+| **TC-004** | Registro de peso sin sesión | test_register_peso_requires_login | ✔ PASS | Redirección a /login |
+| **TC-005** | Registro de peso con sesión | test_register_peso_when_logged | ✔ PASS | Peso 85 kg y fecha 2025-11-22 insertados |
+| **TC-006** | Historial en dashboard | test_historial_in_home | ✔ PASS | Datos 90 kg y 2025-11-23 visibles |
+| **TC-007** | Validación de Usuario.registrar() | test_insert_user | ✔ PASS | user_id = 1 y datos correctos |
+| **TC-008** | Validación de RegistroPeso.crear() | test_insert_registro | ✔ PASS | Peso, fecha y user_id persistidos |
 
 ---
 
-## TC-002 – Acceso al dashboard con sesión activa
-**Test:** test_home_with_login  
-**Resultado:** ✔ PASS  
-**Detalle:** Respuesta 200 OK y visualización de “Peso”
+## 5.2 Indicadores de Calidad
+
+- **Total de casos:** 8  
+- **Casos exitosos:** 8  
+- **Tasa de éxito:** 100%  
+- **Casos fallidos:** 0  
+- **Casos bloqueados:** 0  
 
 ---
 
-## TC-003 – Registro de usuario
-**Test:** test_register_user  
-**Resultado:** ✔ PASS  
-**Detalle:** Email y altura correctamente almacenados
+## 5.3 Observaciones
 
----
+- Los tests cubren correctamente el flujo principal del MVP.  
+- Cada caso aborda solo una funcionalidad y valida tanto comportamiento como persistencia de datos.  
+- La tabla permite localizar de inmediato qué funcionalidad fue probada y con qué resultado, reduciendo ruido visual y repeticiones.
 
-## TC-004 – Intento de registrar peso sin sesión
-**Test:** test_register_peso_requires_login  
-**Resultado:** ✔ PASS  
-**Detalle:** Redirección obligatoria a /login
 
----
-
-## TC-005 – Registro de peso con sesión activa
-**Test:** test_register_peso_when_logged  
-**Resultado:** ✔ PASS  
-**Detalle:** Registro de peso 85 kg con fecha 2025-11-22
-
----
-
-## TC-006 – Historial mostrado en dashboard
-**Test:** test_historial_in_home  
-**Resultado:** ✔ PASS  
-**Detalle:** Visualización de 90 kg con fecha 2025-11-23
-
----
-
-## TC-007 – Comportamiento del método Usuario.registrar()
-**Test:** test_insert_user  
-**Resultado:** ✔ PASS  
-**Detalle:** user_id = 1, email y altura correctos
-
----
-
-## TC-008 – Comportamiento del método RegistroPeso.crear()
-**Test:** test_insert_registro  
-**Resultado:** ✔ PASS  
-**Detalle:** Peso, fecha y user_id almacenados correctamente
 
 ---
 
