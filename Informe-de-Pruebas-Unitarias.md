@@ -7,7 +7,7 @@ Este documento detalla la cobertura de pruebas implementada en el proyecto **Fla
 El conjunto de pruebas utiliza una base de datos temporal que se reinicia antes de cada test (`setup_function`), garantizando un entorno limpio y aislado para cada ejecución.
 
 * **Ubicación:** `tests/`
-* **Framework sugerido:** `pytest` (debido al uso de aserciones nativas).
+* **Framework:** `pytest` (debido al uso de aserciones nativas).
 * **Aislamiento:** Reinicio de BD (`os.remove(DB_PATH)`) y reinicialización (`init_db`) por test.
 
 ## 3. Cobertura de Escenarios
