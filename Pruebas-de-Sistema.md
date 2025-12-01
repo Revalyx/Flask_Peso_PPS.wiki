@@ -26,9 +26,8 @@ Este informe documenta únicamente las funcionalidades realmente implementadas.
 
 ---
 
-## 3. Alcance de las Pruebas
+## 3.Funcionalidades Cubiertas
 
-### 3.1 Funcionalidades Cubiertas
 
 | Funcionalidad | Evidencia | Estado |
 |---------------|-----------|--------|
@@ -39,22 +38,6 @@ Este informe documenta únicamente las funcionalidades realmente implementadas.
 | Prevención de registro sin sesión | test_register_peso_requires_login | ✔ |
 | Historial en dashboard | test_historial_in_home | ✔ |
 | Persistencia en SQLite | Todos los tests | ✔ |
-
-### 3.2 Funcionalidades No Implementadas
-
-| Funcionalidad | Estado |
-|---------------|--------|
-| Recuperación de contraseña | ❌ |
-| Edición y eliminación de registros | ❌ |
-| Edición de perfil | ❌ |
-| Validaciones avanzadas | ❌ |
-| Validación estricta de fecha | ❌ |
-| Control de duplicados | ❌ |
-| CSRF Token | ❌ |
-| Protección XSS | ❌ |
-| Cookies seguras | ❌ |
-| Responsive móvil | ❌ |
-| Tests E2E (Selenium / Playwright) | ❌ |
 
 ---
 
