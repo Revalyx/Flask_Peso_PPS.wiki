@@ -15,15 +15,14 @@
 
 ## 2. Objetivo de las Pruebas de Sistema
 
-Estas pruebas verifican que la aplicación:
+Estas pruebas validan que la aplicación funcione como un sistema integrado y que:
 
-- Funciona correctamente como un sistema integrado.
-- Aplica la autenticación correctamente.
-- Registra datos de peso y los guarda en SQLite.
-- Muestra el historial correctamente.
-- Protege rutas privadas frente a accesos no autorizados.
+- La autenticación opere correctamente.
+- Los registros de peso se almacenen de forma persistente.
+- El historial se muestre sin errores.
+- Las rutas protegidas no permitan acceso si no hay sesión.
 
-Este informe refleja únicamente lo que está implementado realmente en el repositorio.
+Este informe documenta únicamente funcionalidades realmente implementadas.
 
 ---
 
@@ -33,232 +32,158 @@ Este informe refleja únicamente lo que está implementado realmente en el repos
 
 | Funcionalidad | Evidencia | Estado |
 |---------------|-----------|--------|
-| Registro de usuario | test_register_user / test_insert_user | ✔️ |
-| Login correcto | test_home_with_login | ✔️ |
-| Protección de "/" | test_home_requires_login | ✔️ |
-| Registro de peso | test_register_peso_when_logged / test_insert_registro | ✔️ |
-| Prevención de registro sin sesión | test_register_peso_requires_login | ✔️ |
-| Visualización del historial | test_historial_in_home | ✔️ |
-| Persistencia en SQLite | Todos los tests | ✔️ |
+| Registro de usuario | test_register_user / test_insert_user | ✔ |
+| Login correcto | test_home_with_login | ✔ |
+| Protección de "/" | test_home_requires_login | ✔ |
+| Registro de peso autenticado | test_register_peso_when_logged / test_insert_registro | ✔ |
+| Prevención sin sesión | test_register_peso_requires_login | ✔ |
+| Historial en dashboard | test_historial_in_home | ✔ |
+| Persistencia en SQLite | Todos los tests | ✔ |
 
-### 3.2 Funcionalidades NO implementadas
+### 3.2 No implementadas
 
 | Funcionalidad | Estado |
 |---------------|--------|
 | Recuperación de contraseña | ❌ |
-| Editar registros | ❌ |
-| Eliminar registros | ❌ |
+| Editar/eliminar registros | ❌ |
 | Editar perfil | ❌ |
 | Validaciones avanzadas | ❌ |
-| Validación estricta de fechas | ❌ |
-| Validación de duplicados | ❌ |
+| Validación estricta de fecha | ❌ |
+| Anti-duplicados | ❌ |
 | CSRF Token | ❌ |
 | Protección XSS | ❌ |
 | Cookies seguras | ❌ |
-| Interfaz responsive móvil | ❌ |
-| Tests E2E con Selenium/Playwright | ❌ |
+| Responsive móvil | ❌ |
+| Tests E2E (Selenium/Playwright) | ❌ |
 
 ---
 
-## 4. Metodología de Ejecución
+## 4. Metodología
 
-### 4.1 Limpieza de base de datos automática
-
-Todos los tests comienzan con:
+### 4.1 Reseteo automático de la BD
 
 ```python
 if DB_PATH.exists():
     os.remove(DB_PATH)
 init_db()
----
 ```
-## 4.1 Garantías del Reseteo de Base de Datos
+Garantiza:
 
-Esto garantiza:
+Base limpia.
 
-- Base limpia en cada test  
-- Sin datos residuales  
-- Resultados consistentes  
+Sin residuos entre tests.
 
----
+Resultados consistentes.
 
-## 4.2 Método de Prueba
+4.2 Método de Prueba
+app.test_client para peticiones HTTP.
 
-Se utilizan:
+Inserciones directas en SQLite.
 
-- `app.test_client()` para simular peticiones HTTP reales  
-- Inserciones directas en SQLite  
-- Consultas SQL para verificar persistencia y exactitud  
+Consultas SQL para validar datos y persistencia.
 
----
+4.3 Criterios de Aceptación
+Un test es PASS si:
 
-## 4.3 Criterios de Aceptación
+Devuelve el HTTP esperado.
 
-Un test se considera **PASS** cuando:
+Inserta correctamente.
 
-- Devuelve el código HTTP esperado  
-- Inserta datos correctamente  
-- Recupera datos correctos  
-- Muestra los datos esperados en la plantilla  
-- Bloquea acceso a rutas privadas cuando no hay sesión  
+Recupera correctamente.
 
----
+La plantilla muestra lo esperado.
 
-# 5. Casos de Prueba Ejecutados
+Las rutas privadas bloquean acceso sin sesión.
 
-A continuación se listan **TODOS** los casos ejecutados según los archivos de test.
+5. Casos de Prueba
+TC-001 – Protección de “/” sin sesión
+Test: test_home_requires_login
+Resultado: ✔ PASS
+Detalle: Código 302 → redirección a /login
 
----
+TC-002 – Acceso a dashboard con sesión
+Test: test_home_with_login
+Resultado: ✔ PASS
+Detalle: 200 OK, aparece “Peso”
 
-## **TC-001 – Protección de la ruta “/” sin sesión**
+TC-003 – Registro de usuario
+Test: test_register_user
+Resultado: ✔ PASS
+Detalle: Email y altura insertados
 
-**Test:** `test_home_requires_login`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
+TC-004 – Registrar peso sin sesión
+Test: test_register_peso_requires_login
+Resultado: ✔ PASS
+Detalle: Redirección obligatoria a /login
 
-- `/` devuelve **302**  
-- Redirige a `/login`  
+TC-005 – Registrar peso con sesión
+Test: test_register_peso_when_logged
+Resultado: ✔ PASS
+Detalle: Peso 85 kg, fecha 2025-11-22
 
----
+TC-006 – Historial en dashboard
+Test: test_historial_in_home
+Resultado: ✔ PASS
+Detalle: Muestra 90 kg del día 2025-11-23
 
-## **TC-002 – Acceso al dashboard con sesión activa**
+TC-007 – Usuario.registrar()
+Test: test_insert_user
+Resultado: ✔ PASS
+Detalle: user_id = 1, email y altura correctos
 
-**Test:** `test_home_with_login`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
+TC-008 – RegistroPeso.crear()
+Test: test_insert_registro
+Resultado: ✔ PASS
+Detalle: Peso, fecha y user_id correctos
 
-- Responde **200 OK**  
-- El HTML contiene la palabra **"Peso"**  
+6. Resultados Globales
+Total tests	PASS	FAIL	Bloqueados	Éxito
+8	8	0	0	100%
 
----
+7. Defectos Identificados
+Menores
+Sin validación de fechas futuras.
 
-## **TC-003 – Registro de usuario**
+Sin validación de rango de peso.
 
-**Test:** `test_register_user`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
+Falta feedback visual.
 
-- Inserta email y altura correctamente  
-- Usuario presente en la BD  
+Errores poco descriptivos.
 
----
+Sin sanitización XSS.
 
-## **TC-004 – Registrar peso SIN sesión**
+Sin CSRF.
 
-**Test:** `test_register_peso_requires_login`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
+Cookies no seguras.
 
-- POST a `/registro` → redirección a `/login`  
+Medios
+Sin editar/eliminar registros.
 
----
+Sin editar perfil.
 
-## **TC-005 – Registrar peso CON sesión**
+Sin detección de duplicados por fecha.
 
-**Test:** `test_register_peso_when_logged`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
+Críticos
+Ninguno.
 
-- Peso insertado: **85 kg**  
-- Fecha insertada: **2025-11-22**  
-- Registro insertado correctamente  
+8. Conclusiones
+La aplicación:
 
----
+Supera el 100% de las pruebas ejecutadas.
 
-## **TC-006 – Historial en dashboard**
+Maneja usuarios y pesos correctamente.
 
-**Test:** `test_historial_in_home`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
+Protege rutas privadas.
 
-- Inserción manual en BD  
-- Dashboard muestra **90** y **2025-11-23**  
+Muestra historial sin errores.
 
----
+Persiste datos de forma estable.
 
-## **TC-007 – Modelo Usuario.registrar()**
+9. Estado
+Evaluación	Estado
+MVP funcional	✔ Aprobado
+Listo para producción real	❌ No
 
-**Test:** `test_insert_user`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
-
-- `user_id = 1`  
-- Email correcto  
-- Altura correcta  
-
----
-
-## **TC-008 – Modelo RegistroPeso.crear()**
-
-**Test:** `test_insert_registro`  
-**Resultado:** ✔ PASS  
-**Comportamiento:**
-
-- Peso correcto  
-- Fecha correcta  
-- `user_id` correcto  
-
----
-
-# 6. Resultados Globales
-
-| Total tests | PASS | FAIL | Bloqueados | Éxito |
-|-------------|------|------|------------|--------|
-| **8** | **8** | **0** | **0** | **100%** |
-
----
-
-# 7. Defectos Reales Identificados
-
-## Defectos Menores
-
-- No hay validación de fechas futuras  
-- No se validan rangos de peso (negativo, cero, etc.)  
-- Sin feedback visual tras registrar peso  
-- Mensajes de error básicos  
-- No hay sanitización XSS  
-- Sin tokens CSRF  
-- Cookies no configuradas como seguras  
-
----
-
-## Defectos Medios
-
-- No existen funciones para editar o eliminar registros  
-- No existe edición del perfil  
-- No hay validación de duplicidad de fechas por usuario  
-
----
-
-## Defectos Críticos
-
-- Ninguno detectado  
-- La aplicación es estable dentro del flujo implementado  
-
----
-
-# 8. Conclusiones
-
-La aplicación Flask_Peso_PPS:
-
-- Supera el **100%** de las pruebas de sistema implementadas  
-- Registra usuarios y pesos correctamente  
-- Protege rutas privadas de forma adecuada  
-- Muestra el historial sin errores  
-- Persiste datos correctamente en SQLite  
-
----
-
-# Estado actual
-
-| Evaluación | Estado |
-|-----------|--------|
-| **MVP funcional** | ✔ APROBADO |
-| **Listo para producción real** | ❌ NO (faltan medidas de seguridad y validaciones) |
-
----
-
-# 9. Estado Final
-
-# ✔ APTO COMO MVP  
-# ⚠ NO APTO PARA PRODUCCIÓN REAL
+ESTADO FINAL
+✔ APTO COMO MVP
+⚠ NO APTO PARA PRODUCCIÓN REAL
