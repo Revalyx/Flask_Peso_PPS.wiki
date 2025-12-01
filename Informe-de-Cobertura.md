@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><h1 data-pm-slice="1 3 []">📊 Informe de Cobertura de Código (Coverage)</h1><h2>1. Resumen Ejecutivo</h2><p>El presente documento detalla el análisis de cobertura de código realizado sobre la versión actual de <strong>Flask Peso PPS</strong>.</p><p>Las pruebas automatizadas han validado el <strong>86%</strong> del proyecto global. Destaca especialmente la cobertura del <strong>100% en el paquete de pruebas</strong> y una alta fiabilidad en los módulos críticos de base de datos.</p><h2>2. Desglose de Cobertura por Módulo</h2><p>A continuación se presentan los datos exactos extraídos del reporte de integración continua:</p>
+<!--StartFragment--><h1 data-pm-slice="1 3 []">📊 Informe de Cobertura de Código (Coverage)</h1><h2>1. Resumen Ejecutivo</h2><p>Las pruebas automatizadas han validado el <strong>86%</strong> del proyecto global. Destaca especialmente la cobertura del <strong>100% en el paquete de pruebas</strong> y una alta fiabilidad en los módulos críticos de base de datos.</p><h2>2. Desglose de Cobertura por Módulo</h2><p>A continuación se presentan los datos exactos extraídos del reporte de integración continua:</p>
 Módulo / Archivo | Cobertura | Estado | Análisis
 -- | -- | -- | --
 src/ (Núcleo) | 81.41% | 🟢 | Lógica principal de la aplicación.
