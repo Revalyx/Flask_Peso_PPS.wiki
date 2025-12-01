@@ -17,4 +17,8 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 
 ### [[Pruebas de Sistema]]
 > *Validación de funcionamiento completa*
+
+### [[Informe de Cobertura]]
+> *Métricas de calidad: Análisis del 86% del código fuente validado.*
+
 ---
