@@ -9,7 +9,7 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 ### [[Manual de Usuario]]
 > *Introducción, características, instalación y uso de la aplicación.*
 
-### [[Diagramas de Flujo]]
+### [[Diagramas De Flujo]]
 > *Lógica, navegación y seguridad del sistema.*
 
 ### [[Informe de Pruebas Unitarias]]
