@@ -6,237 +6,257 @@
 |-------|---------|
 | **Proyecto** | Flask_Peso_PPS |
 | **Fecha** | Diciembre 2025 |
-| **Tipo de pruebas** | Sistema / End-to-End |
-| **Entorno** | Desarrollo local (localhost) |
-| **Tecnologías** | Python 3, Flask, SQLite, HTML/Material Design |
-| **Herramientas** | Navegador web, pytest, coverage |
+| **Tipo de pruebas** | Pruebas de Sistema (Backend + Flujo de Usuario) |
+| **Entorno** | Desarrollo local |
+| **Tecnologías** | Python 3, Flask, SQLite |
+| **Herramientas** | pytest, Flask test_client, SQLite3 |
 
 ---
 
 ## 2. Objetivo de las Pruebas de Sistema
 
-Las pruebas tienen como finalidad verificar que la aplicación:
+Estas pruebas verifican que la aplicación:
 
-- Funciona correctamente como un sistema integrado.  
-- Ejecuta los flujos principales de usuario sin errores.  
-- Protege correctamente las rutas que requieren autenticación.  
-- Persiste datos en SQLite de forma adecuada.  
-- Muestra correctamente el historial de registros.  
+- Funciona correctamente como un sistema integrado.
+- Aplica la autenticación correctamente.
+- Registra datos de peso y los guarda en SQLite.
+- Muestra el historial correctamente.
+- Protege rutas privadas frente a accesos no autorizados.
 
-Este informe solo incluye **funcionalidades realmente implementadas**.
+Este informe refleja únicamente lo que está implementado realmente en el repositorio.
 
 ---
 
 ## 3. Alcance de las Pruebas
 
-### 3.1 Funcionalidades Probadas (Existentes en el código)
+### 3.1 Funcionalidades Cubiertas
+
+| Funcionalidad | Evidencia | Estado |
+|---------------|-----------|--------|
+| Registro de usuario | test_register_user / test_insert_user | ✔️ |
+| Login correcto | test_home_with_login | ✔️ |
+| Protección de "/" | test_home_requires_login | ✔️ |
+| Registro de peso | test_register_peso_when_logged / test_insert_registro | ✔️ |
+| Prevención de registro sin sesión | test_register_peso_requires_login | ✔️ |
+| Visualización del historial | test_historial_in_home | ✔️ |
+| Persistencia en SQLite | Todos los tests | ✔️ |
+
+### 3.2 Funcionalidades NO implementadas
 
 | Funcionalidad | Estado |
 |---------------|--------|
-| Registro de usuario | ✔️ Implementado |
-| Inicio de sesión | ✔️ Implementado |
-| Gestión de sesión (login/logout) | ✔️ Implementado |
-| Protección de rutas privadas | ✔️ Implementado |
-| Registro de peso | ✔️ Implementado |
-| Persistencia en base de datos SQLite | ✔️ Implementado |
-| Visualización del historial | ✔️ Implementado |
-| Validación básica de datos | ✔️ Implementada |
-
-
----
-
-## 4. Metodología de Pruebas
-
-### 4.1 Pruebas Manuales
-Se validaron los siguientes flujos completos:
-
-- Registro de un nuevo usuario  
-- Inicio de sesión  
-- Acceso al dashboard  
-- Registro de un nuevo peso  
-- Visualización del historial  
-- Logout  
-- Intento de acceso a "/" sin sesión  
-
-### 4.2 Pruebas Automatizadas (pytest)
-El directorio `/tests/` incluye pruebas para:
-
-- Registro en la BD  
-- Login correcto  
-- Login incorrecto  
-- Protección de rutas  
-- Inserción de registros de peso  
-- Recuperación de historial  
-- Logout  
-- Creación de usuario en SQLite  
-
-### 4.3 Criterios de Aceptación
-Un caso de prueba se considera **PASS** si:
-
-- No provoca excepciones  
-- Persiste los datos correctamente  
-- Redirige o responde como se espera  
-- Respeta la autenticación  
+| Recuperación de contraseña | ❌ |
+| Editar registros | ❌ |
+| Eliminar registros | ❌ |
+| Editar perfil | ❌ |
+| Validaciones avanzadas | ❌ |
+| Validación estricta de fechas | ❌ |
+| Validación de duplicados | ❌ |
+| CSRF Token | ❌ |
+| Protección XSS | ❌ |
+| Cookies seguras | ❌ |
+| Interfaz responsive móvil | ❌ |
+| Tests E2E con Selenium/Playwright | ❌ |
 
 ---
 
-## 5. Casos de Prueba Ejecutados
+## 4. Metodología de Ejecución
 
-### **TC-001 – Registro de Usuario**
-**Resultado:** PASS  
-El usuario se inserta correctamente en la BD.
+### 4.1 Limpieza de base de datos automática
 
----
+Todos los tests comienzan con:
 
-### **TC-002 – Registro con Email Duplicado**
-**Resultado:** PASS  
-Se evita crear un usuario duplicado.
+```python
+if DB_PATH.exists():
+    os.remove(DB_PATH)
+init_db()
+## 4.1 Garantías del Reseteo de Base de Datos
 
----
+Esto garantiza:
 
-### **TC-003 – Validación Básica de Email**
-**Resultado:** PASS  
-El sistema detecta inputs incorrectos.
-
----
-
-### **TC-004 – Login Correcto**
-**Resultado:** PASS  
-Crea sesión y redirige al dashboard.
+- Base limpia en cada test  
+- Sin datos residuales  
+- Resultados consistentes  
 
 ---
 
-### **TC-005 – Login Incorrecto**
-**Resultado:** PASS  
-Muestra error sin revelar información sensible.
+## 4.2 Método de Prueba
+
+Se utilizan:
+
+- `app.test_client()` para simular peticiones HTTP reales  
+- Inserciones directas en SQLite  
+- Consultas SQL para verificar persistencia y exactitud  
 
 ---
 
-### **TC-006 – Registro de Peso**
-**Resultado:** PASS  
-Guarda peso y fecha en BD asociado al usuario.
+## 4.3 Criterios de Aceptación
+
+Un test se considera **PASS** cuando:
+
+- Devuelve el código HTTP esperado  
+- Inserta datos correctamente  
+- Recupera datos correctos  
+- Muestra los datos esperados en la plantilla  
+- Bloquea acceso a rutas privadas cuando no hay sesión  
 
 ---
 
-### **TC-007 – Registro de Peso sin Sesión**
-**Resultado:** PASS  
-Redirige correctamente a /login.
+# 5. Casos de Prueba Ejecutados
+
+A continuación se listan **TODOS** los casos ejecutados según los archivos de test.
 
 ---
 
-### **TC-008 – Visualización de Historial**
-**Resultado:** PASS  
-Los registros aparecen correctamente en el dashboard.
+## **TC-001 – Protección de la ruta “/” sin sesión**
+
+**Test:** `test_home_requires_login`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
+
+- `/` devuelve **302**  
+- Redirige a `/login`  
 
 ---
 
-### **TC-009 – Logout**
-**Resultado:** PASS  
-Cierra sesión y bloquea acceso posterior a rutas privadas.
+## **TC-002 – Acceso al dashboard con sesión activa**
+
+**Test:** `test_home_with_login`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
+
+- Responde **200 OK**  
+- El HTML contiene la palabra **"Peso"**  
 
 ---
 
-## 6. Resumen de Resultados
+## **TC-003 – Registro de usuario**
 
-| Métrica | Valor |
-|--------|-------|
-| **Casos totales ejecutados** | 9 |
-| **Casos PASS** | 9 |
-| **Casos FAIL** | 0 |
-| **Casos bloqueados** | 0 |
-| **Tasa de éxito** | **100%** |
+**Test:** `test_register_user`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
 
-### Distribución por categoría
-
-| Categoría | Estado |
-|-----------|--------|
-| Autenticación | PASS |
-| Registro | PASS |
-| Gestión de peso | PASS |
-| Sesiones | PASS |
-| Seguridad básica | PASS |
+- Inserta email y altura correctamente  
+- Usuario presente en la BD  
 
 ---
 
-## 7. Defectos Encontrados
+## **TC-004 – Registrar peso SIN sesión**
 
-### Defectos Críticos
-Ninguno.
+**Test:** `test_register_peso_requires_login`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
 
-### Defectos Mayores
-Ninguno.
-
-### Defectos Menores (reales según la app)
-- No hay validación contra fechas futuras.  
-- No existen confirmaciones visuales al registrar peso.  
-- Falta sanitización XSS.  
-- Sin protección CSRF.  
-- Validaciones limitadas en formularios.  
-- Interfaz no responsive.  
+- POST a `/registro` → redirección a `/login`  
 
 ---
 
-## 8. Compatibilidad
+## **TC-005 – Registrar peso CON sesión**
 
-### Navegadores probados
-| Navegador | Resultado |
-|----------|-----------|
-| Chrome | PASS |
-| Firefox | PASS |
-| Edge | PASS |
+**Test:** `test_register_peso_when_logged`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
 
-### Navegadores no probados
-Safari
-
-### Dispositivos probados
-| Dispositivo | Resultado |
-|-------------|-----------|
-| Desktop 1080p | PASS |
-| Laptop 1366px | PASS |
-
-### Dispositivos no probados
-Tablet  
-Móvil  
+- Peso insertado: **85 kg**  
+- Fecha insertada: **2025-11-22**  
+- Registro insertado correctamente  
 
 ---
 
-## 9. Pruebas de Rendimiento
+## **TC-006 – Historial en dashboard**
 
-| Operación | Tiempo promedio | Estado |
-|-----------|------------------|--------|
-| Registro | <300ms | PASS |
-| Login | <300ms | PASS |
-| Guardar peso | <300ms | PASS |
-| Carga del dashboard | <400ms | PASS |
+**Test:** `test_historial_in_home`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
 
----
-
-## 10. Pruebas de Seguridad
-
-### Realizadas
-- Inyección SQL → Protegida por parámetros SQLite  
-- Acceso no autorizado a rutas → Bloqueado  
-- Comportamiento de sesión → Correcto  
-
-### No realizadas / No implementadas
-- CSRF  
-- XSS  
-- Cookies seguras (HttpOnly/SameSite/Secure)  
-- Expiración de sesión  
-- Política de contraseñas  
+- Inserción manual en BD  
+- Dashboard muestra **90** y **2025-11-23**  
 
 ---
 
-## 11. Conclusiones
+## **TC-007 – Modelo Usuario.registrar()**
+
+**Test:** `test_insert_user`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
+
+- `user_id = 1`  
+- Email correcto  
+- Altura correcta  
+
+---
+
+## **TC-008 – Modelo RegistroPeso.crear()**
+
+**Test:** `test_insert_registro`  
+**Resultado:** ✔ PASS  
+**Comportamiento:**
+
+- Peso correcto  
+- Fecha correcta  
+- `user_id` correcto  
+
+---
+
+# 6. Resultados Globales
+
+| Total tests | PASS | FAIL | Bloqueados | Éxito |
+|-------------|------|------|------------|--------|
+| **8** | **8** | **0** | **0** | **100%** |
+
+---
+
+# 7. Defectos Reales Identificados
+
+## Defectos Menores
+
+- No hay validación de fechas futuras  
+- No se validan rangos de peso (negativo, cero, etc.)  
+- Sin feedback visual tras registrar peso  
+- Mensajes de error básicos  
+- No hay sanitización XSS  
+- Sin tokens CSRF  
+- Cookies no configuradas como seguras  
+
+---
+
+## Defectos Medios
+
+- No existen funciones para editar o eliminar registros  
+- No existe edición del perfil  
+- No hay validación de duplicidad de fechas por usuario  
+
+---
+
+## Defectos Críticos
+
+- Ninguno detectado  
+- La aplicación es estable dentro del flujo implementado  
+
+---
+
+# 8. Conclusiones
 
 La aplicación Flask_Peso_PPS:
 
-- Implementa correctamente las funcionalidades básicas del MVP.  
-- Supera todas las pruebas de sistema existentes y automatizadas.  
-- Presenta buena estabilidad y persistencia.  
-- Maneja correctamente la autenticación y las sesiones.  
+- Supera el **100%** de las pruebas de sistema implementadas  
+- Registra usuarios y pesos correctamente  
+- Protege rutas privadas de forma adecuada  
+- Muestra el historial sin errores  
+- Persiste datos correctamente en SQLite  
 
-### **Estado final:**  
-# ✔️ APTO COMO MVP  
-# ⚠️ NO APTO PARA PRODUCCIÓN REAL sin aplicar mejoras de seguridad y validaciones.
+---
 
+# Estado actual
+
+| Evaluación | Estado |
+|-----------|--------|
+| **MVP funcional** | ✔ APROBADO |
+| **Listo para producción real** | ❌ NO (faltan medidas de seguridad y validaciones) |
+
+---
+
+# 9. Estado Final
+
+# ✔ APTO COMO MVP  
+# ⚠ NO APTO PARA PRODUCCIÓN REAL
