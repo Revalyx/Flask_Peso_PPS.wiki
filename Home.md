@@ -21,7 +21,7 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 ### [[Informe de Cobertura]]
 > *Métricas de calidad: Análisis del 86% del código fuente validado.*
 
-### [[Especificación de Requisitos]]
+### [[Especificación de Requisitos de Software (SRS)]]
 > *Definición funcional, técnica y alcance del MVP.*
 
 ---
