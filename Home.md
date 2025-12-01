@@ -6,13 +6,13 @@ Aquí tienes la documentación central del proyecto. Selecciona una sección par
 
 ## 📑 Índice de Documentación
 
-### 📘 [[Manual de Usuario]]
+### [[Manual de Usuario]]
 > *Introducción, características, instalación y uso de la aplicación.*
 
-### 📐 [[Diagramas de Flujo]]
+### [[Diagramas de Flujo]]
 > *Lógica, navegación y seguridad del sistema.*
 
-### 📐 [[Informe de Pruebas Unitarias]]
+### [[Informe de Pruebas Unitarias]]
 > *Lógica, navegación y seguridad del sistema.*
 
 ---
