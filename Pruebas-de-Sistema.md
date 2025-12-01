@@ -1,5 +1,3 @@
-# Informe de Pruebas de Sistema – Flask_Peso_PPS
-
 ## 1. Información General
 
 | Campo | Detalle |
