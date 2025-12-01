@@ -8,7 +8,7 @@ Las pruebas automatizadas han validado el **97.73%** del proyecto global.
 
 ## 2. Desglose Detallado por Módulo
 
-Datos extraídos directamente del reporte de ejecución (`.coverage` - Build #19833922411):
+Datos extraídos directamente del reporte de ejecución:
 
 | Directorio / Archivo | Cobertura | Estado | Observaciones |
 | :--- | :---: | :---: | :--- |
