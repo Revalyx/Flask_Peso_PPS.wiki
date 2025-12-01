@@ -75,7 +75,7 @@ Un test se considera **PASS** cuando:
 
 A continuación se presenta un resumen estructurado de todos los casos de prueba ejecutados.
 
-## 5.1 Resumen General de Casos
+### 5.1 Resumen General de Casos
 
 | Código | Caso de Prueba | Test asociado | Resultado | Validación principal |
 |--------|----------------|---------------|-----------|----------------------|
@@ -90,7 +90,7 @@ A continuación se presenta un resumen estructurado de todos los casos de prueba
 
 ---
 
-## 5.2 Indicadores de Calidad
+### 5.2 Indicadores de Calidad
 
 - **Total de casos:** 8  
 - **Casos exitosos:** 8  
@@ -100,7 +100,7 @@ A continuación se presenta un resumen estructurado de todos los casos de prueba
 
 ---
 
-## 5.3 Observaciones
+### 5.3 Observaciones
 
 - Los tests cubren correctamente el flujo principal del MVP.  
 - Cada caso aborda solo una funcionalidad y valida tanto comportamiento como persistencia de datos.  
@@ -110,7 +110,7 @@ A continuación se presenta un resumen estructurado de todos los casos de prueba
 
 ---
 
-# 6. Resultados Globales
+## 6. Resultados Globales
 
 | Total tests | PASS | FAIL | Bloqueados | Éxito |
 |-------------|------|------|------------|--------|
@@ -118,7 +118,7 @@ A continuación se presenta un resumen estructurado de todos los casos de prueba
 
 ---
 
-# 7. Defectos Identificados
+## 7. Defectos Identificados
 
 ## Defectos Menores
 
@@ -130,19 +130,19 @@ A continuación se presenta un resumen estructurado de todos los casos de prueba
 - No existe token CSRF.  
 - Cookies sin atributos de seguridad.  
 
-## Defectos Medios
+### Defectos Medios
 
 - Falta edición/eliminación de registros.  
 - No existe edición de perfil.  
 - No se validan duplicados por fecha.  
 
-## Defectos Críticos
+### Defectos Críticos
 
 - Ninguno detectado.
 
 ---
 
-# 8. Conclusiones
+## 8. Conclusiones
 
 La aplicación:
 
@@ -156,7 +156,7 @@ El sistema es estable dentro de su alcance actual.
 
 ---
 
-# 9. Estado Final
+## 9. Estado Final
 
 | Evaluación | Estado |
 |-----------|--------|
